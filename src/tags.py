@@ -1,4 +1,3 @@
-import csv
 from collections import Counter, OrderedDict
 
 
@@ -6,12 +5,21 @@ class Tags:
     def __init__(self, path_to_the_file):
 
         self.path = path_to_the_file
-        self.data = []
+        self.data = self._load_data()
+
+    def _load_data(self):
+
+        data = []
         with open(self.path, encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                if row["tag"].strip():
-                    self.data.append(row)
+            lines = f.read().strip().split("\n")
+            headers = lines[0].split(",") 
+            for line in lines[1:]:
+                values = line.split(",")
+                if len(values) == len(headers):
+                    row = dict(zip(headers, values))
+                    if row["tag"].strip():
+                        data.append(row)
+        return data
 
     def most_words(self, n):
         tag_word_count = {}

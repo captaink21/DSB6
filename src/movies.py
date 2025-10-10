@@ -1,4 +1,3 @@
-import csv
 from collections import OrderedDict
 import re
 
@@ -8,11 +7,17 @@ class Movies:
     def __init__(self, path_to_the_file):
         self.path = path_to_the_file
         self.data = self._load_data()
-
+        
     def _load_data(self):
         with open(self.path, encoding='utf-8') as f:
-            reader = csv.DictReader(f)
-            return list(reader)
+            lines = f.read().strip().split('\n')
+            headers = lines[0].split(',')
+            data = []
+            for line in lines[1:]:
+                values = line.split(',')
+                row = dict(zip(headers, values))
+                data.append(row)
+            return data
 
     def dist_by_release(self):
 
