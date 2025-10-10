@@ -161,6 +161,3 @@ class Ratings:
             return dict(sorted(variances.items(), key=lambda x: x[1], reverse=True)[:n])
 
 
-if __name__ == "__main__":
-    ratings = Ratings(sys.argv[1], sys.argv[2])
-    print(ratings.movies.top_by_num_of_ratings(10))
