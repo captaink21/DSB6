@@ -13,8 +13,12 @@ class Ratings:
     def _lines_generator(self, path):
         with open(path, "r", encoding="utf-8") as f:
             next(f)
+            count = 0
             for line in f:
+                if count >= 1000:
+                    break
                 yield line.strip().split(",")
+                count += 1
 
     class Movies:
         def __init__(self, path_to_ratings, path_to_movies, lines_generator):
