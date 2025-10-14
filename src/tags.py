@@ -13,7 +13,7 @@ class Tags:
         with open(self.path, encoding="utf-8") as f:
             lines = f.read().strip().split("\n")
             headers = lines[0].split(",") 
-            for line in lines[1:]:
+            for line in lines[1:1001]:
                 values = line.split(",")
                 if len(values) == len(headers):
                     row = dict(zip(headers, values))
