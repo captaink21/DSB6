@@ -311,7 +311,7 @@ class Links:
             for line in lines[1:1001]:
                 movieid, imdbid = line.split(sep=',')[:2]
                 Links.ID_MAP[int(movieid)] = imdbid
-        self.movies_info = Links.get_imdb(range(1, 1001))
+        self.movies_info = Links.get_imdb(Links.ID_MAP.keys())
 
     @staticmethod
     def _get_title(soup):
